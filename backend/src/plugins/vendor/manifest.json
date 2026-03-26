@@ -1,0 +1,42 @@
+{
+    "name": "Vendor Management Enhanced",
+    "slug": "vendor",
+    "version": "1.0.0",
+    "description": "Enhanced vendor management with analytics and commission tracking",
+    "author": "Bharat Team",
+    "active": true,
+    "compatibility": {
+        "core": ">=1.0.0",
+        "node": ">=18.0.0"
+    },
+    "routes": {
+        "vendor": "/api/vendor",
+        "admin": "/api/admin/vendors"
+    },
+    "database": {
+        "models": [
+            "VendorProfile",
+            "VendorProduct",
+            "VendorOrder",
+            "VendorPayout"
+        ],
+        "migrations": "migrations"
+    },
+    "frontend": {
+        "admin": [
+            "VendorApproval",
+            "VendorAnalytics",
+            "PayoutManager"
+        ],
+        "vendor": [
+            "VendorDashboard",
+            "VendorProducts",
+            "VendorEarnings"
+        ]
+    },
+    "permissions": [
+        "vendor.manage",
+        "vendor.approve",
+        "payout.manage"
+    ]
+}

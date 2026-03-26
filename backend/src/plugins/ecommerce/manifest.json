@@ -1,0 +1,52 @@
+{
+    "name": "E-Commerce Enhanced",
+    "slug": "ecommerce",
+    "version": "1.0.0",
+    "description": "Enhanced e-commerce with vendor management, commissions, and advanced features",
+    "author": "Bharat Team",
+    "active": true,
+    "compatibility": {
+        "core": ">=1.0.0",
+        "node": ">=18.0.0"
+    },
+    "routes": {
+        "public": "/api/shop",
+        "vendor": "/api/vendor",
+        "admin": "/api/admin/ecommerce"
+    },
+    "database": {
+        "models": [
+            "Product",
+            "Order",
+            "Vendor",
+            "Commission",
+            "Payout"
+        ],
+        "migrations": "migrations"
+    },
+    "frontend": {
+        "admin": [
+            "ProductManager",
+            "OrderManager",
+            "VendorManager",
+            "CommissionManager"
+        ],
+        "vendor": [
+            "VendorDashboard",
+            "VendorProducts",
+            "VendorOrders"
+        ],
+        "public": [
+            "ProductListing",
+            "ProductDetail",
+            "Cart",
+            "Checkout"
+        ]
+    },
+    "permissions": [
+        "product.manage",
+        "order.manage",
+        "vendor.manage",
+        "commission.manage"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Mobile App Manager",
+    "slug": "mobile-app",
+    "version": "1.0.0",
+    "author": "Bharat Systems",
+    "description": "Manage Mobile App settings including branding, theme colors, API endpoints, and feature flags.",
+    "active": true,
+    "mountPath": "/mobile-app",
+    "routes": {
+        "api": "routes.js",
+        "mountPath": "/api/mobile-app"
+    }
+}

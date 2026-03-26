@@ -1,0 +1,42 @@
+{
+    "name": "Entertainment Hub",
+    "slug": "entertainment",
+    "version": "1.0.0",
+    "description": "Music, podcasts, meditation, and entertainment content management",
+    "author": "Bharat Team",
+    "active": true,
+    "compatibility": {
+        "core": ">=1.0.0",
+        "node": ">=18.0.0"
+    },
+    "routes": {
+        "public": "/api/entertainment",
+        "admin": "/api/admin/entertainment"
+    },
+    "database": {
+        "models": [
+            "Music",
+            "Podcast",
+            "Meditation",
+            "Playlist"
+        ],
+        "migrations": "migrations"
+    },
+    "frontend": {
+        "admin": [
+            "MusicManager",
+            "PodcastManager",
+            "MeditationManager"
+        ],
+        "public": [
+            "MusicPlayer",
+            "PodcastPlayer",
+            "MeditationPlayer"
+        ]
+    },
+    "permissions": [
+        "music.manage",
+        "podcast.manage",
+        "meditation.manage"
+    ]
+}

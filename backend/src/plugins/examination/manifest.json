@@ -1,0 +1,43 @@
+{
+    "name": "Examination Engine",
+    "slug": "examination",
+    "version": "1.0.0",
+    "description": "Complete examination system with exams, questions, results, and certificates",
+    "author": "Bharat Team",
+    "active": true,
+    "compatibility": {
+        "core": ">=1.0.0",
+        "node": ">=18.0.0"
+    },
+    "routes": {
+        "public": "/api/exams",
+        "admin": "/api/admin/exams"
+    },
+    "database": {
+        "models": [
+            "Exam",
+            "Question",
+            "ExamAttempt",
+            "Answer"
+        ],
+        "migrations": "migrations"
+    },
+    "frontend": {
+        "admin": [
+            "ExamManager",
+            "QuestionBank",
+            "Results"
+        ],
+        "public": [
+            "ExamListing",
+            "ExamRunner",
+            "ResultView"
+        ]
+    },
+    "permissions": [
+        "exam.create",
+        "exam.edit",
+        "exam.delete",
+        "exam.view_results"
+    ]
+}

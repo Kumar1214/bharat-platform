@@ -1,0 +1,229 @@
+// src/services/api.ts
+import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
+
+
+// Base API configuration
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://api.bharatworld.org/api';
+
+class ApiService {
+  private api: AxiosInstance;
+  private refreshTokenPromise: Promise<string> | null = null;
+
+  constructor() {
+    this.api = axios.create({
+      baseURL: API_BASE_URL,
+      timeout: 30000,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+
+    // Request interceptor to add auth token
+    this.api.interceptors.request.use(
+      (config) => {
+        const token = localStorage.getItem('token');
+        if (token && config.headers) {
+          config.headers.Authorization = `Bearer ${token}`;
+        }
+        return config;
+      },
+      (error) => {
+        return Promise.reject(error);
+      }
+    );
+
+    // Response interceptor to handle token refresh and errors
+    this.api.interceptors.response.use(
+      (response) => response,
+      async (error) => {
+        const originalRequest = error.config;
+
+        // If unauthorized and not already refreshing
+        if (error.response?.status === 401 && !originalRequest._retry) {
+          originalRequest._retry = true;
+
+          try {
+            // Attempt token refresh
+            const newToken = await this.refreshToken();
+
+            // Update the token in the original request
+            originalRequest.headers.Authorization = `Bearer ${newToken}`;
+
+            // Retry the original request
+            return this.api(originalRequest);
+          } catch (refreshError) {
+            // If refresh fails, redirect to login
+            this.handleAuthFailure();
+            return Promise.reject(refreshError);
+          }
+        }
+
+        return Promise.reject(error);
+      }
+    );
+  }
+
+  private handleAuthFailure() {
+    // Clear auth data
+    localStorage.removeItem('user');
+    localStorage.removeItem('token');
+
+    // Redirect to login (in a real app, you might use a router)
+    window.location.href = '/login';
+  }
+
+  private async refreshToken(): Promise<string> {
+    // If there's already a refresh in progress, wait for it
+    if (this.refreshTokenPromise) {
+      return this.refreshTokenPromise;
+    }
+
+    // Create a new refresh promise
+    this.refreshTokenPromise = this.performTokenRefresh();
+
+    try {
+      const newToken = await this.refreshTokenPromise;
+      // Update token in storage
+      const userStr = localStorage.getItem('user');
+      if (userStr) {
+        const user = JSON.parse(userStr);
+        localStorage.setItem('token', newToken);
+      }
+      return newToken;
+    } finally {
+      // Reset the refresh promise
+      this.refreshTokenPromise = null;
+    }
+  }
+
+  private async performTokenRefresh(): Promise<string> {
+    const refreshToken = localStorage.getItem('refreshToken');
+
+    if (!refreshToken) {
+      throw new Error('No refresh token available');
+    }
+
+    try {
+      const response = await axios.post(`${API_BASE_URL}/auth/refresh`, {
+        refreshToken
+      });
+
+      const { token } = response.data;
+      return token;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  // Generic request methods
+  public async get<T>(url: string, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> {
+    return this.api.get<T>(url, config);
+  }
+
+  public async post<T, R = T>(url: string, data?: T, config?: AxiosRequestConfig): Promise<AxiosResponse<R>> {
+    return this.api.post<R>(url, data, config);
+  }
+
+  public async put<T, R = T>(url: string, data?: T, config?: AxiosRequestConfig): Promise<AxiosResponse<R>> {
+    return this.api.put<R>(url, data, config);
+  }
+
+  public async patch<T, R = T>(url: string, data?: T, config?: AxiosRequestConfig): Promise<AxiosResponse<R>> {
+    return this.api.patch<R>(url, data, config);
+  }
+
+  public async delete<T>(url: string, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> {
+    return this.api.delete<T>(url, config);
+  }
+}
+
+// Create a singleton instance
+export const apiService = new ApiService();
+
+// Specific API service modules
+export const authService = {
+  login: (email: string, password: string) =>
+    apiService.post('/v1/auth/login', { email, password }),
+
+  register: (userData: { email: string; password: string; name: string }) =>
+    apiService.post('/v1/auth/register', userData),
+
+  forgotPassword: (email: string) =>
+    apiService.post('/v1/auth/forgot-password', { email }),
+
+  resetPassword: (token: string, newPassword: string) =>
+    apiService.post('/v1/auth/reset-password', { token, newPassword }),
+
+  verifyEmail: (token: string) =>
+    apiService.post('/v1/auth/verify-email', { token }),
+
+  refreshToken: () =>
+    apiService.post('/v1/auth/refresh'),
+
+  logout: () =>
+    apiService.post('/v1/auth/logout'),
+};
+
+export const userService = {
+  getProfile: () =>
+    apiService.get('/users/profile'),
+
+  updateProfile: (userData: Partial<{ name: string; email: string; avatar: string }>) =>
+    apiService.put('/users/profile', userData),
+
+  getUsers: (params?: { page?: number; limit?: number; role?: string }) =>
+    apiService.get('/users', { params }),
+
+  getUserById: (id: string) =>
+    apiService.get(`/users/${id}`),
+
+  updateUser: (id: string, userData: Partial<{ name: string; email: string; role: string }>) =>
+    apiService.put(`/users/${id}`, userData),
+
+  deleteUser: (id: string) =>
+    apiService.delete(`/users/${id}`),
+};
+
+export const productService = {
+  getProducts: (params?: { page?: number; limit?: number; category?: string; search?: string }) =>
+    apiService.get('/products', { params }),
+
+  getProductById: (id: string) =>
+    apiService.get(`/products/${id}`),
+
+  createProduct: (productData: { name: string; description: string; price: number; categoryId: string }) =>
+    apiService.post('/products', productData),
+
+  updateProduct: (id: string, productData: Partial<{ name: string; description: string; price: number }>) =>
+    apiService.put(`/products/${id}`, productData),
+
+  deleteProduct: (id: string) =>
+    apiService.delete(`/products/${id}`),
+};
+
+export const courseService = {
+  getCourses: (params?: { page?: number; limit?: number; category?: string; search?: string }) =>
+    apiService.get('/courses', { params }),
+
+  getCourseById: (id: string) =>
+    apiService.get(`/courses/${id}`),
+
+  createCourse: (courseData: { title: string; description: string; instructorId: string; price: number }) =>
+    apiService.post('/courses', courseData),
+
+  updateCourse: (id: string, courseData: Partial<{ title: string; description: string; price: number }>) =>
+    apiService.put(`/courses/${id}`, courseData),
+
+  deleteCourse: (id: string) =>
+    apiService.delete(`/courses/${id}`),
+};
+
+export const settingsService = {
+  getSettings: (type: string) =>
+    apiService.get(`/settings/${type}`),
+
+  updateSettings: (type: string, settingsData: any) =>
+    apiService.put(`/settings/${type}`, settingsData),
+};
+
+export default apiService;

@@ -1,0 +1,13 @@
+{
+    "name": "PWA Manager",
+    "slug": "pwa-manager",
+    "version": "1.0.0",
+    "author": "Bharat Systems",
+    "description": "Manage Progressive Web App settings including theme, icons, offline caching, and install prompts.",
+    "active": true,
+    "mountPath": "/pwa",
+    "routes": {
+        "api": "routes.js",
+        "mountPath": "/api/pwa"
+    }
+}

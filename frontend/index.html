@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFB347" />
+  <!-- iOS PWA Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bharat" />
+  <link rel="apple-touch-icon" href="/bharat-logo.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="/bharat-logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/bharat-logo.png" />
+  <link rel="apple-touch-icon" sizes="167x167" href="/bharat-logo.png" />
+  <meta name="description"
+    content="BharatWorld: A platform for ancient Indian wisdom, courses, books, music, and more." />
+  <title>Gaugyan - Ancient Wisdom for Modern Living</title>
+  <!-- Vector Icons for React Native Elements -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/7.4.47/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+  <style>
+    /* Polyfill for RNE Icons */
+    @font-face {
+      font-family: 'Material Community Icons';
+      src: url('https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/7.4.47/fonts/materialdesignicons-webfont.woff2?v=7.4.47') format('woff2');
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <!-- Dynamic Configuration Loader -->
+  <script>
+    (function() {
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', '/api/settings/public-keys', false); // Synchronous fetch for critical config
+        xhr.send();
+        if (xhr.status === 200) {
+          var response = JSON.parse(xhr.responseText);
+          window.__DYNAMIC_KEYS__ = response.data || {};
+          console.log('✅ Dynamic configuration loaded successfully');
+        }
+      } catch (e) {
+        console.warn('⚠️ Dynamic configuration fetch failed, using built-in fallbacks');
+      }
+    })();
+  </script>
+  <!-- Razorpay Checkout -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

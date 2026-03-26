@@ -1,0 +1,40 @@
+{
+    "name": "Astrology Services",
+    "slug": "astrology",
+    "version": "1.0.0",
+    "description": "Kundali, horoscope, predictions, and astrology services",
+    "author": "Bharat Team",
+    "active": true,
+    "compatibility": {
+        "core": ">=1.0.0",
+        "node": ">=18.0.0"
+    },
+    "routes": {
+        "mountPath": "/astrology",
+        "api": "./routes/index.js"
+    },
+    "database": {
+        "models": [
+            "Kundali",
+            "Horoscope",
+            "Prediction",
+            "Astrologer"
+        ],
+        "migrations": "migrations"
+    },
+    "frontend": {
+        "admin": [
+            "AstrologerManager",
+            "ServiceManager"
+        ],
+        "public": [
+            "KundaliGenerator",
+            "HoroscopeView",
+            "AstrologerBooking"
+        ]
+    },
+    "permissions": [
+        "astrology.manage",
+        "astrologer.manage"
+    ]
+}

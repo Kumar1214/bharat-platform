@@ -1,0 +1,721 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand Colors - Based on Logo (Teal/Navy Theme) - Enhanced for Accessibility */
+  --color-primary: #1F5B6B;
+  /* Deep Teal from logo */
+  --color-primary-dark: #164551;
+  /* Darker Teal for hover */
+  --color-primary-light: #2A7A8F;
+  /* Lighter Teal */
+
+  --color-secondary: #E8DCC4;
+  /* Warm Cream from logo */
+  --color-secondary-dark: #D4C5A8;
+  /* Darker Cream */
+
+  --color-accent: #4CAF50;
+  /* Green accent for success states */
+
+  /* Neutral Colors - Enhanced for Better Contrast */
+  --color-bg-body: #F5EFE0;
+  /* Very light cream for main background */
+  --color-bg-white: #FFFFFF;
+  --color-bg-card: #FFFFFF;
+  --color-bg-input: #F9F6F0;
+  /* Light cream for inputs */
+
+  /* Text Colors - WCAG AA Compliant (4.5:1 minimum contrast) */
+  --color-text-main: #111827;
+  /* Near black - 16:1 contrast on white */
+  --color-text-secondary: #4B5563;
+  /* Dark gray - 8:1 contrast on white */
+  --color-text-muted: #6B7280;
+  /* Medium gray - 5:1 contrast on white */
+  --color-text-light: #F9FAFB;
+  /* White text for dark backgrounds */
+  --color-text-teal: #1F5B6B;
+  /* Brand teal for links/accents */
+
+  /* Border Colors - More Visible */
+  --color-border-light: #E5E7EB;
+  /* Light gray border */
+  --color-border-medium: #D1D5DB;
+  /* Medium gray border - more visible */
+  --color-border-dark: #9CA3AF;
+  /* Dark gray border for emphasis */
+
+  /* Semantic Colors - High Contrast */
+  --color-success: #059669;
+  /* Green - 4.5:1 contrast */
+  --color-error: #DC2626;
+  /* Red - 4.5:1 contrast */
+  --color-warning: #D97706;
+  /* Amber - 4.5:1 contrast */
+  --color-info: #2563EB;
+  /* Blue - 4.5:1 contrast */
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+  /* Assuming a display font for headers */
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* Border Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  /* More rounded corners seen in cards */
+  --radius-full: 9999px;
+
+  /* Shadows - Enhanced for Better Depth */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+  /* Slightly stronger card shadow for better separation */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-body);
+  color: var(--color-text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display, var(--font-sans));
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Utility Classes */
+.container {
+  max-width: 1280px;
+  /* Slightly wider container */
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-full);
+  /* Rounded buttons as seen in UI */
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  letter-spacing: 0.025em;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  box-shadow: 0 4px 14px 0 rgba(31, 91, 107, 0.39);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: white;
+  border: 1px solid var(--color-text-muted);
+  color: var(--color-text-main);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-bg-input);
+}
+
+.btn-outline {
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-lg);
+}
+
+/* Form Elements */
+.input-group {
+  margin-bottom: var(--spacing-md);
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-main);
+  margin-bottom: var(--spacing-xs);
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-medium);
+  background-color: var(--color-bg-input);
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(31, 91, 107, 0.1);
+  background-color: white;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.gap-sm {
+  gap: var(--spacing-sm);
+}
+
+.gap-md {
+  gap: var(--spacing-md);
+}
+
+.gap-lg {
+  gap: var(--spacing-lg);
+}
+
+.mt-sm {
+  margin-top: var(--spacing-sm);
+}
+
+.mt-md {
+  margin-top: var(--spacing-md);
+}
+
+.mt-lg {
+  margin-top: var(--spacing-lg);
+}
+
+.mt-xl {
+  margin-top: var(--spacing-xl);
+}
+
+.w-full {
+  width: 100%;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.2s ease-out;
+}
+
+/* Font Family Utilities */
+.font-poppins {
+  font-family: var(--font-display);
+}
+
+/* Navigation Responsiveness (Tablet/Mobile Breakpoint at 1024px) */
+@media (max-width: 1024px) {
+  .nav-hidden-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1025px) {
+  .nav-hidden-desktop {
+    display: none !important;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .hidden-mobile {
+    display: none !important;
+  }
+
+  .container {
+    padding: 0 var(--spacing-sm);
+    /* Smaller padding on mobile */
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  /* Make cards use less padding on mobile */
+  .card {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (min-width: 769px) {
+  .hidden-desktop {
+    display: none !important;
+  }
+}
+
+/* Large Screens / Tablets Landscape */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+/* Extra Large Screens */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+/* 2K/4K Screens - Prevent content from stretching too wide */
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1400px;
+    /* Cap width for readability */
+  }
+}
+
+/* ============================================
+   INDIAN MARKET RESPONSIVE FIXES
+   Budget phones: 320px - 480px width
+   ============================================ */
+
+/* Extra small devices (320px - 400px) - Budget phones */
+@media (max-width: 400px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+  }
+
+  h3 {
+    font-size: 1rem;
+  }
+
+  /* Smaller cards on very small screens */
+  .card {
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  /* Touch-friendly buttons for budget phones */
+  .btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    min-height: 40px;
+    min-width: 40px;
+  }
+
+  /* Smaller text fields */
+  .input {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  /* Prevent horizontal scroll */
+  body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Smaller images in cards */
+  .card img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Text ellipsis for small screens */
+  .text-ellipsis-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .text-ellipsis-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Small phones (401px - 480px) */
+@media (max-width: 480px) and (min-width: 401px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    min-height: 44px;
+  }
+}
+
+/* Touch-friendly utilities */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.touch-target-sm {
+  min-height: 36px;
+  min-width: 36px;
+}
+
+/* Prevent text selection on buttons for better touch */
+button,
+.btn {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Responsive Grid Layouts */
+.grid-sidebar-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+@media (min-width: 1024px) {
+  .grid-sidebar-layout {
+    grid-template-columns: 280px 1fr;
+  }
+}
+
+.grid-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+}
+
+@media (min-width: 1024px) {
+  .grid-detail-layout {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.grid-product-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .grid-product-gallery {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+  }
+}
+
+/* Feature Card Grid (Music/Podcast) */
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+@media (min-width: 900px) {
+  .featured-grid {
+    grid-template-columns: 400px 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  .stack-on-mobile {
+    flex-direction: column !important;
+  }
+}
+
+/* Certificate Responsive Grids */
+.certificate-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.certificate-list-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .certificate-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .certificate-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certificate-list-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-header-title {
+    font-size: 1.75rem !important;
+  }
+
+  .cert-header-padding {
+    padding: 32px 0 !important;
+  }
+
+  .cert-filter-container {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+}
+
+/* Sidebar Right Layout (e.g. Gaushala, Course Detail) */
+.single-listing-grid-right {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+@media (min-width: 1024px) {
+  .single-listing-grid-right {
+    grid-template-columns: 1fr 350px;
+    gap: var(--spacing-2xl);
+  }
+}
+
+/* Single Listing Responsive Grid */
+.single-listing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+@media (min-width: 900px) {
+  .single-listing-grid {
+    grid-template-columns: 350px 1fr;
+    gap: var(--spacing-2xl);
+  }
+}
+
+@media (min-width: 1100px) {
+  .single-listing-grid {
+    grid-template-columns: 400px 1fr;
+  }
+}
+
+/* Responsive Stats Grid (e.g. Duration, Plays, Likes, Rating) */
+.stats-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid #E5E7EB;
+}
+
+@media (min-width: 768px) {
+  .stats-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-lg);
+  }
+}
+
+/* Toast Notifications */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,121 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Build artifacts and deployment files
+build/
+*.zip
+cpanel_*.zip
+gaugyan_cpanel_*.zip
+
+# Debug and test scripts
+debug_*.js
+test_*.js
+audit_*.js
+verify_*.js
+check_*.js
+seed_*.js
+import_*.js
+
+# Screenshots and reports
+ai_diagnosis_screenshots/
+ai_report.json
+
+# Deployment documentation (keep in repo but could be excluded if needed)
+# *.md
+
+# Environment files (keep .env.example)
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Agentic Metadata
+.agent/
+.memory/
+.gemini/
+AGENTS.md
+GEMINI.md
+CONTEXT_MEMORY.md
+GOD_MODE.md
+initialization-protocol.md
+memory-bank.md
+AI_COLLABORATION.md
+PROJECT.md
+PLAN.md
+UAT.md
+NYQUIST.md
+progress.md
+findings.md
+task_plan.md
+task_status.md
+QWEN_LEARNING_GUIDE.md
+PLUGIN_ARCHITECTURE_SPEC.md
+ALL_PLUGINS_COMPLETE.md
+PLUGIN_MIGRATION_COMPLETE.md
+APK_BUILD_INFO.md
+MASTER_PROJECT_CONTEXT.md
+00-description.md
+20-system.md
+30-tech.md
+40-active.md
+60-decisions.md
+70-roadmap.md
+80-verification.md
+90-archive.md
+99-parking-lot.md
+TODO.md
+NOTES.md
+BACKLOG.md
+ROADMAP.md
+CHANGELOG.md
+SUMMARY.md
+audit_task.js
+audit_task.json
+audit_task_*.json
+sentinel_report.json
+sentinel_status.json
+
+# Mobile app folders (removed - will rebuild after web audit)
+mobile-v2/
+_archive_legacy/
+android/
+ios/
+*.apk
+*.aab
+*.ipa
+
+# SonarQube Local
+sonarqube_server/
+.scannerwork/
+
+*.tar.gz
+
+# ==========================================
+# REFERENCE MATERIALS - DO NOT COMMIT
+# ==========================================
+ACTIVE_ECOMMERCE_REFERENCE/
+ECLASS_LMS_REFERENCE/
+

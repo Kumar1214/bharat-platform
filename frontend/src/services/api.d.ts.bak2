@@ -1,0 +1,6 @@
+export const apiService: any;
+export const authService: any;
+export const userService: any;
+export const productService: any;
+export const courseService: any;
+export const settingsService: any;

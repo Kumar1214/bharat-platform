@@ -1,0 +1,42 @@
+{
+    "name": "Gaushala Management",
+    "slug": "gaushala",
+    "version": "1.0.0",
+    "author": "Shunya Systems",
+    "description": "Complete gaushala management with cow adoption, donations, and 80G tax certificates",
+    "active": true,
+    "routes": {
+        "mountPath": "/gaushalas",
+        "api": "./routes/index.js"
+    },
+    "frontend": {
+        "dashboards": {
+            "gaushala_owner": "./frontend/GaushalaOwnerDashboard.jsx"
+        },
+        "routes": [
+            {
+                "path": "/gaushala/browse",
+                "component": "./frontend/BrowseCows.jsx",
+                "protected": false
+            },
+            {
+                "path": "/gaushala/adopt/:id",
+                "component": "./frontend/AdoptCow.jsx",
+                "protected": true
+            }
+        ]
+    },
+    "permissions": [
+        "gaushala:cow:read",
+        "gaushala:cow:write",
+        "gaushala:adoption:read",
+        "gaushala:adoption:write",
+        "gaushala:donation:read",
+        "gaushala:donation:write"
+    ],
+    "settings": {
+        "default80GPercentage": 50,
+        "autoApproveAdoptions": false,
+        "monthlyCareCostDefault": 3000
+    }
+}

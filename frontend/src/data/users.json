@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "1",
+    "firstName": "Rupam Singh",
+    "lastName": "",
+    "email": "vishal@gmail.com",
+    "mobile": "08538943677",
+    "role": "user",
+    "status": "active",
+    "address": "siwana",
+    "country": "101",
+    "state": "5",
+    "pincode": "841438",
+    "createdAt": "2023-12-27 17:34:08",
+    "profilePicture": "https://bharat.com/uploads/customer/1386828310_1703698448_selfie"
+  },
+  {
+    "_id": "11",
+    "firstName": "Sanjay",
+    "lastName": "",
+    "email": "sanjay@gmail.com",
+    "mobile": "8767879876",
+    "role": "user",
+    "status": "active",
+    "address": "Patna Bihar Gopalganj",
+    "country": "101",
+    "state": "5",
+    "pincode": "841438",
+    "createdAt": "2024-01-02 19:21:23",
+    "profilePicture": "https://bharat.com/uploads/customer/cust_selfie_2138498523_1704223912_sanjay.jpg"
+  }
+]

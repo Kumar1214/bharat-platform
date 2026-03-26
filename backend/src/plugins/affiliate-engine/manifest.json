@@ -1,0 +1,34 @@
+{
+    "name": "Affiliate Engine",
+    "slug": "affiliate-engine",
+    "version": "1.0.0",
+    "description": "Comprehensive affiliate tracking, commission management, and payout system.",
+    "author": "Shunya Systems",
+    "active": true,
+    "routes": {
+        "api": "routes/index.js",
+        "mountPath": "/affiliate"
+    },
+    "frontend": {
+        "menu": [
+            {
+                "label": "Affiliate Engine",
+                "icon": "Users",
+                "path": "/admin/ecommerce/affiliate",
+                "parent": "E-Commerce",
+                "permissions": [
+                    "admin"
+                ]
+            }
+        ],
+        "routes": [
+            {
+                "path": "ecommerce/affiliate",
+                "component": "AffiliateEngine"
+            }
+        ]
+    },
+    "database": {
+        "migrations": "migrations"
+    }
+}

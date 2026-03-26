@@ -1,0 +1,46 @@
+{
+    "name": "Learning Management System",
+    "slug": "lms",
+    "version": "1.0.0",
+    "description": "Complete LMS with courses, lessons, assignments, and progress tracking",
+    "author": "Bharat Team",
+    "active": true,
+    "compatibility": {
+        "core": ">=1.0.0",
+        "node": ">=18.0.0"
+    },
+    "routes": {
+        "mountPath": "/lms",
+        "api": "./routes/index.js"
+    },
+    "database": {
+        "models": [
+            "Course",
+            "Lesson",
+            "Assignment",
+            "Enrollment",
+            "Progress"
+        ],
+        "migrations": "migrations"
+    },
+    "frontend": {
+        "admin": [
+            "CourseManager",
+            "InstructorManager"
+        ],
+        "instructor": [
+            "InstructorDashboard",
+            "CourseBuilder"
+        ],
+        "public": [
+            "CourseListing",
+            "CoursePlayer",
+            "MyLearning"
+        ]
+    },
+    "permissions": [
+        "course.manage",
+        "instructor.manage",
+        "enrollment.manage"
+    ]
+}
